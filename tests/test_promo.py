@@ -35,6 +35,13 @@ def test_welcome_expired():
             "WELCOME",
             date(2027, 1, 1)
         )
+
+def test_code_case_and_whitespace():
+    assert apply_promo(
+        10000,
+        " save10 ",
+        TODAY
+    ) == 9000
 # Next: write a failing test for the next rule, make it pass, refactor. Repeat.
 # Think edge cases: rounding, case/whitespace, minimums, expiry date boundary,
 # unknown code, and a total that would otherwise go negative.
