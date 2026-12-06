@@ -1,12 +1,14 @@
-"""Legacy data importer -- INTENTIONALLY INSECURE."""
-import pickle
+"""Legacy data importer -- hardened version."""
+
+import ast
+import json
 
 
 def load_session(blob: bytes):
-    # Deserializing untrusted bytes can execute arbitrary code.
-    return pickle.loads(blob)
+    # Use JSON instead of unsafe pickle deserialization.
+    return json.loads(blob.decode())
 
 
 def compute_discount(expression: str):
-    # "Flexible" pricing rules typed in by an admin.
-    return eval(expression)
+    # Safely evaluate literals only.
+    return ast.literal_eval(expression)
