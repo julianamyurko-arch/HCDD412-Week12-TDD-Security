@@ -12,6 +12,9 @@ def test_save10_takes_ten_percent_off():
 def test_save10_rounds_down():
     assert apply_promo(1005, "SAVE10", TODAY) == 905
 
+def test_flat5_boundary_qualifies():
+    assert apply_promo(2000, "FLAT5", TODAY) == 1500
+
 # Next: write a failing test for the next rule, make it pass, refactor. Repeat.
 # Think edge cases: rounding, case/whitespace, minimums, expiry date boundary,
 # unknown code, and a total that would otherwise go negative.
