@@ -29,4 +29,10 @@ def apply_promo(subtotal_cents: int, code: str, today: date) -> int:
         discount = subtotal_cents * 10 // 100
         return subtotal_cents - discount
 
+    if code == "FLAT5":
+        if subtotal_cents < 2000:
+            raise PromoError("Subtotal too low")
+
+        return max(0, subtotal_cents - 500)
+
     raise PromoError("Unknown promo code")
