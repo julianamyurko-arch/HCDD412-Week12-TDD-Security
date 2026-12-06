@@ -1,7 +1,9 @@
 """Your TDD workspace. The first test is deliberately RED -- that is step one."""
+import pytest
+
 from datetime import date
 
-from tdd_lab.promo import apply_promo
+from tdd_lab.promo import apply_promo, PromoError
 
 TODAY = date(2026, 11, 9)
 
@@ -15,6 +17,9 @@ def test_save10_rounds_down():
 def test_flat5_boundary_qualifies():
     assert apply_promo(2000, "FLAT5", TODAY) == 1500
 
+def test_flat5_boundary_fails():
+    with pytest.raises(PromoError):
+        apply_promo(1999, "FLAT5", TODAY)
 
 # Next: write a failing test for the next rule, make it pass, refactor. Repeat.
 # Think edge cases: rounding, case/whitespace, minimums, expiry date boundary,
