@@ -50,6 +50,13 @@ def test_unknown_code():
             "BADCODE",
             TODAY
         )
+
+def test_total_never_negative():
+    assert apply_promo(
+        2000,
+        "FLAT5",
+        TODAY
+    ) >= 0
 # Next: write a failing test for the next rule, make it pass, refactor. Repeat.
 # Think edge cases: rounding, case/whitespace, minimums, expiry date boundary,
 # unknown code, and a total that would otherwise go negative.
