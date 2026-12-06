@@ -28,6 +28,13 @@ def test_welcome_expiry_boundary():
         date(2026, 12, 31)
     ) == 8500
 
+def test_welcome_expired():
+    with pytest.raises(PromoError):
+        apply_promo(
+            10000,
+            "WELCOME",
+            date(2027, 1, 1)
+        )
 # Next: write a failing test for the next rule, make it pass, refactor. Repeat.
 # Think edge cases: rounding, case/whitespace, minimums, expiry date boundary,
 # unknown code, and a total that would otherwise go negative.

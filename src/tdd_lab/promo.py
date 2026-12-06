@@ -15,6 +15,8 @@ All money is integer cents. Dates are ``datetime.date``.
 Right now this is only a stub. Write failing tests FIRST (Red), then make them
 pass (Green), then clean up (Refactor).
 """
+
+
 from datetime import date
 
 
