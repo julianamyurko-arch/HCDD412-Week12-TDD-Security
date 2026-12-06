@@ -35,4 +35,11 @@ def apply_promo(subtotal_cents: int, code: str, today: date) -> int:
 
         return max(0, subtotal_cents - 500)
 
+    if code == "WELCOME":
+        if today > date(2026, 12, 31):
+            raise PromoError("Promo expired")
+
+        discount = subtotal_cents * 15 // 100
+        return subtotal_cents - discount
+
     raise PromoError("Unknown promo code")

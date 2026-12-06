@@ -21,6 +21,13 @@ def test_flat5_boundary_fails():
     with pytest.raises(PromoError):
         apply_promo(1999, "FLAT5", TODAY)
 
+def test_welcome_expiry_boundary():
+    assert apply_promo(
+        10000,
+        "WELCOME",
+        date(2026, 12, 31)
+    ) == 8500
+
 # Next: write a failing test for the next rule, make it pass, refactor. Repeat.
 # Think edge cases: rounding, case/whitespace, minimums, expiry date boundary,
 # unknown code, and a total that would otherwise go negative.
